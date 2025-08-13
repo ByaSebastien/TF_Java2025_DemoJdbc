@@ -2,35 +2,32 @@ package be.bstorm;
 
 import be.bstorm.entities.Author;
 import be.bstorm.entities.Book;
+import be.bstorm.repositories.AuthorRepository;
 import be.bstorm.repositories.BookRepository;
+
+import java.time.LocalDate;
 
 public class Main {
     public static void main(String[] args) {
 
+        AuthorRepository authorRepository = new AuthorRepository();
+
+        Author author = new Author("truc","muche", LocalDate.now());
+
+        Integer authorId = authorRepository.save(author);
+
         BookRepository bookRepository = new BookRepository();
 
-        Book book = new Book("123","Toto à la playa","...",1);
+        Book book = new Book("123","Toto à la playa","...",authorId);
 
-        Integer id = bookRepository.add(book);
+        String isbn = bookRepository.save(book);
 
-        bookRepository.findAll().forEach(System.out::println);
+        bookRepository.findAllWithAuthor().forEach(System.out::println);
 
         book.setTitle("Toto au café");
 
-        bookRepository.update(id, book);
+        bookRepository.update(isbn, book);
 
-        System.out.println(bookRepository.findById(id));
-
-        DemoGenerique<Book> demo = new DemoGenerique<>();
-
-        DemoGenerique<Author> demo2 = new DemoGenerique<>();
-
-        DemoGenerique<Integer> demo3 = new DemoGenerique<>();
-
-        demo.add(book);
-
-        demo2.add(new Author());
-
-        demo3.add(1);
+        System.out.println(bookRepository.findById(isbn));
     }
 }

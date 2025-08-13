@@ -1,15 +1,17 @@
 package be.bstorm.entities;
 
+import be.bstorm.annotations.QueryIgnore;
+
 import java.util.Objects;
 
 public class Book {
 
-    private Integer id;
     private String isbn;
     private String title;
     private String description;
-    private Integer authorId;
+    private Integer author_id;
     // Navigation property
+    @QueryIgnore
     private Author author;
 
     public Book() {}
@@ -18,16 +20,7 @@ public class Book {
         this.isbn = isbn;
         this.title = title;
         this.description = description;
-        this.authorId = authorId;
-    }
-
-    public Book(Integer id, String isbn, String title, String description, Integer authorId) {
-        this(isbn, title, description, authorId);
-        this.id = id;
-    }
-
-    public Integer getId() {
-        return id;
+        this.author_id = authorId;
     }
 
     public String getIsbn() {
@@ -54,12 +47,12 @@ public class Book {
         this.description = description;
     }
 
-    public Integer getAuthorId() {
-        return authorId;
+    public Integer getAuthor_id() {
+        return author_id;
     }
 
-    public void setAuthorId(Integer authorId) {
-        this.authorId = authorId;
+    public void setAuthor_id(Integer author_id) {
+        this.author_id = author_id;
     }
 
     public Author getAuthor() {
@@ -67,7 +60,7 @@ public class Book {
     }
 
     public void setAuthor(Author author) {
-        this.authorId = author.getId();
+        this.author_id = author.getId();
         this.author = author;
     }
 
@@ -76,22 +69,21 @@ public class Book {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Book book = (Book) o;
-        return Objects.equals(id, book.id) && Objects.equals(isbn, book.isbn) && Objects.equals(title, book.title) && Objects.equals(description, book.description) && Objects.equals(authorId, book.authorId);
+        return Objects.equals(isbn, book.isbn) && Objects.equals(title, book.title) && Objects.equals(description, book.description) && Objects.equals(author_id, book.author_id);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, isbn, title, description, authorId);
+        return Objects.hash(isbn, title, description, author_id);
     }
 
     @Override
     public String toString() {
         return "Book{" +
-                "id=" + id +
-                ", isbn='" + isbn + '\'' +
+                "isbn='" + isbn + '\'' +
                 ", title='" + title + '\'' +
                 ", description='" + description + '\'' +
-                ", authorId=" + authorId +
+                ", authorId=" + author_id +
                 ", author=" + author +
                 '}';
     }
